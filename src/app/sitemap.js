@@ -1,0 +1,12 @@
+import { siteConfig } from "@/config/site";
+
+export default function sitemap() {
+  return [
+    {
+      url: siteConfig.siteUrl,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+  ];
+}
