@@ -17,9 +17,6 @@ function HeroGeometricFallback() {
         <div className="absolute inset-5 rounded-full border border-dashed border-accent/50 dark:border-accent-dark/50" />
         <div className="absolute inset-12 rounded-2xl rotate-12 border border-zinc-400/50 dark:border-zinc-600/60 bg-gradient-to-br from-accent/10 to-transparent" />
         <div className="relative z-10 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent dark:text-accent-dark">
-            {siteConfig.domain}
-          </p>
           <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-ink-light dark:text-ink-dark">
             GS.
           </p>

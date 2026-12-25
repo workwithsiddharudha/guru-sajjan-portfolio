@@ -38,6 +38,15 @@
   }
 }
 
+/* Every other section gets a soft shade, whichever sections are visible */
+main > section:nth-of-type(odd):not(#home) {
+  @apply bg-surface-lightSubtle/50 dark:bg-surface-darkCard/30;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
 /* Subtle architectural grid background helper */
 .bg-hairline-grid {
   background-size: 48px 48px;

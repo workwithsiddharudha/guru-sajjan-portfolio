@@ -132,7 +132,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 border-t border-zinc-200/70 dark:border-zinc-800/70"
+      className="py-14 sm:py-20 lg:py-24 border-t border-zinc-200/70 dark:border-zinc-800/70"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading

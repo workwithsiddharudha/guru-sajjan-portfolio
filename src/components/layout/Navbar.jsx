@@ -10,11 +10,19 @@ export default function Navbar() {
   const { theme, mounted, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("");
 
   const navItems = visibleSections.filter((section) => section.showInNav);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      // The active section is the last one whose top has passed mid-screen.
+      const passed = [...document.querySelectorAll("main > section[id]")].filter(
+        (el) => el.getBoundingClientRect().top <= window.innerHeight / 2
+      );
+      setActiveId(passed.length ? passed[passed.length - 1].id : "");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -54,7 +62,8 @@ export default function Navbar() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="px-3 py-1.5 text-sm text-ink-lightMuted dark:text-ink-darkMuted hover:text-ink-light dark:hover:text-ink-dark rounded-full transition-colors"
+              aria-current={activeId === item.id ? "true" : undefined}
+              className="px-3 py-1.5 text-sm text-ink-lightMuted dark:text-ink-darkMuted hover:text-ink-light dark:hover:text-ink-dark rounded-full transition-colors aria-[current]:bg-zinc-200/70 dark:aria-[current]:bg-zinc-800/80 aria-[current]:text-ink-light dark:aria-[current]:text-ink-dark"
             >
               {item.label}
             </a>
@@ -125,6 +134,13 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 text-center px-4 py-2.5 rounded-full text-sm font-medium bg-ink-light text-white dark:bg-ink-dark dark:text-ink-light"
+            >
+              Hire / Connect
+            </a>
           </div>
         </div>
       ) : null}
