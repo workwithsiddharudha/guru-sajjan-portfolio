@@ -15,7 +15,7 @@ export const siteConfig = {
   tagline:
     "I build fast websites for small businesses and startups.",
   domain: "gurusajjan.in",
-  siteUrl: "https://gurusajjan.in",
+  siteUrl: "https://guru-sajjan-portfolio-j1nn.vercel.app",
 
   // --- Availability & Location ---
   availability: {
