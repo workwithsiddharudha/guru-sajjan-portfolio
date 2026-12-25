@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { publishedProjects } from "@/lib/content";
 
 // Load 3D canvas strictly on the client so SSR remains ultra-fast
 const HeroCanvas = dynamic(() => import("@/components/hero/HeroCanvas"), {
@@ -59,12 +60,11 @@ export default function HeroSection() {
               {siteConfig.brandName} · {siteConfig.role}
             </motion.p>
 
-            <motion.h1
-              {...fadeProps(0.12)}
+            <h1
               className="mt-3 text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.035em] leading-[1.06] text-ink-light dark:text-ink-dark"
             >
               {siteConfig.tagline}
-            </motion.h1>
+            </h1>
 
             <motion.p
               {...fadeProps(0.18)}
@@ -78,17 +78,23 @@ export default function HeroSection() {
               {...fadeProps(0.24)}
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-ink-light dark:bg-ink-dark px-6 py-3 text-sm font-medium text-white dark:text-ink-light hover:opacity-90 transition-opacity"
-              >
-                <span>View Projects</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              {publishedProjects.length > 0 ? (
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink-light dark:bg-ink-dark px-6 py-3 text-sm font-medium text-white dark:text-ink-light hover:opacity-90 transition-opacity"
+                >
+                  <span>View Projects</span>
+                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/80 px-6 py-3 text-sm font-medium text-ink-light dark:text-ink-dark hover:border-accent dark:hover:border-accent-dark transition-colors"
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition ${
+                  publishedProjects.length > 0
+                    ? "border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/80 text-ink-light dark:text-ink-dark hover:border-accent dark:hover:border-accent-dark"
+                    : "bg-ink-light dark:bg-ink-dark text-white dark:text-ink-light hover:opacity-90"
+                }`}
               >
                 <span>Start a Project</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

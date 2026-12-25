@@ -19,10 +19,12 @@ You do **not** need to modify React components to update your details:
 - `src/config/site.js` — Name, bio, education, email, Instagram, GitHub/LinkedIn URLs, profile photo, resume PDF toggle, WhatsApp toggle, and theme defaults.
 - `src/config/sections.js` — Show, hide, or reorder sections on the homepage.
 - `src/data/skills.js` — Add, edit, or remove skills and categories.
-- `src/data/projects.js` — Replace `[Sample]` placeholder cards with your real projects.
+- `src/data/projects.js` — Replace sample entries with real projects and set `isPlaceholder: false`. The Projects section stays hidden until then.
 - `src/data/services.js` — Edit freelance service descriptions and deliverables.
 - `src/data/experience.js` — Update education, hackathons, workshops, leadership, and certifications.
 - `src/data/testimonials.js` — Stays hidden while empty (`[]`). Add genuine testimonials when ready.
+
+The Resume section stays hidden until `resume.isUploaded` is `true`. The AI assistant is off until `features.aiAssistant.enabled` is `true`.
 
 ## Optional Server Integrations (`.env.local`)
 

@@ -95,7 +95,7 @@ export default function ContactSection() {
           type: "fallback",
           text:
             data.message ||
-            "Your message is validated and ready! Click below to send directly via your email app (or configure a form key later).",
+            "Your message is ready. Click below to send it from your email app.",
           fallbackMailto: buildMailtoHref(),
         });
       } else {
@@ -218,13 +218,7 @@ export default function ContactSection() {
                   </div>
                   <ArrowUpRight className="h-4 w-4 text-ink-lightMuted dark:text-ink-darkMuted" aria-hidden="true" />
                 </a>
-              ) : (
-                <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 px-4 py-3 text-xs text-ink-lightMuted dark:text-ink-darkMuted">
-                  WhatsApp chat is currently disabled for privacy. Configure{" "}
-                  <code className="font-mono">whatsapp.enabled</code> in{" "}
-                  <code className="font-mono">src/config/site.js</code> if you decide to add a business number later.
-                </div>
-              )}
+              ) : null}
             </div>
           </Reveal>
 
@@ -341,7 +335,7 @@ export default function ContactSection() {
                 </button>
 
                 <span className="text-xs text-ink-lightMuted dark:text-ink-darkMuted">
-                  Replies sent from {siteConfig.contact.email}
+                  I reply by email.
                 </span>
               </div>
 

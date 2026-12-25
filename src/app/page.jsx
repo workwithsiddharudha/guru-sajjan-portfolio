@@ -1,4 +1,4 @@
-import { sectionsConfig } from "@/config/sections";
+import { visibleSections } from "@/lib/content";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import SkillsSection from "@/components/sections/SkillsSection";
@@ -27,8 +27,7 @@ const SECTION_COMPONENTS = {
 export default function HomePage() {
   return (
     <>
-      {sectionsConfig.map((section) => {
-        if (!section.enabled) return null;
+      {visibleSections.map((section) => {
         const SectionComponent = SECTION_COMPONENTS[section.id];
         if (!SectionComponent) return null;
         return <SectionComponent key={section.id} />;

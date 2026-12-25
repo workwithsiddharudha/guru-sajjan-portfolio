@@ -55,7 +55,7 @@ export const experienceEntries = [
     title: "Technical Certifications (Currently Pursuing)",
     organization: "Self-Paced & Structured Programs",
     description:
-      "Currently pursuing industry-relevant certifications in web development, cloud deployment, and software engineering. Verified credentials will be listed here upon completion.",
+      "Currently pursuing industry-relevant certifications in web development, cloud deployment, and software engineering.",
     tags: ["In Progress", "Web Engineering", "Continuous Learning"],
   },
 ];

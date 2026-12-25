@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rateLimit";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request) {
+  if (isRateLimited(request, "contact", 5, 10 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: "Too many messages. Please try again in a few minutes." },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await request.json();
     const name = String(body?.name || "").trim();
@@ -100,7 +108,7 @@ export async function POST(request) {
       ok: true,
       mode: "mailto-fallback",
       message:
-        "Message validated! Direct email forwarding is not yet connected on the server, so click below to send via your email client.",
+        "Your message is ready. Click below to send it from your email app.",
     });
   } catch {
     return NextResponse.json(

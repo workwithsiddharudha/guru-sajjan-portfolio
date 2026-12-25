@@ -21,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
+  alternates: { canonical: "/" },
   title: {
     default: `${siteConfig.fullName} — ${siteConfig.role}`,
     template: `%s | ${siteConfig.fullName}`,
@@ -56,6 +57,25 @@ export const metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.fullName,
+  url: siteConfig.siteUrl,
+  image: `${siteConfig.siteUrl}${siteConfig.profileImage.photoPath}`,
+  jobTitle: siteConfig.role,
+  email: `mailto:${siteConfig.contact.email}`,
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: siteConfig.education.institution,
+  },
+  sameAs: [
+    siteConfig.contact.instagramUrl,
+    siteConfig.contact.githubUrl,
+    siteConfig.contact.linkedinUrl,
+  ].filter(Boolean),
+};
+
 // Runs before React hydration so there is zero flash of light/dark theme.
 const themeInitScript = `
 (function() {
@@ -84,6 +104,10 @@ export default function RootLayout({ children }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body className="font-sans antialiased selection:bg-accent/20">
         {/* Keyboard Accessibility: Skip directly to main content */}

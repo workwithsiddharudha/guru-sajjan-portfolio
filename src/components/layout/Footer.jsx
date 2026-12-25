@@ -1,20 +1,13 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { sectionsConfig } from "@/config/sections";
-import { testimonialsList } from "@/data/testimonials";
+import { visibleSections } from "@/lib/content";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
-  const quickLinks = sectionsConfig.filter((section) => {
-    if (!section.enabled) return false;
-    if (section.id === "testimonials" && testimonialsList.length === 0) {
-      return false;
-    }
-    return ["home", "about", "projects", "services", "contact"].includes(
-      section.id
-    );
-  });
+  const quickLinks = visibleSections.filter((section) =>
+    ["home", "about", "projects", "services", "contact"].includes(section.id)
+  );
 
   return (
     <footer className="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-surface-light dark:bg-surface-dark">
@@ -27,7 +20,15 @@ export default function Footer() {
             {siteConfig.role} · {siteConfig.domain}
           </p>
           <p className="mt-2 text-xs text-ink-lightMuted dark:text-ink-darkMuted">
-            © {year} {siteConfig.fullName}. Built with Next.js & Tailwind CSS.
+            © {year} {siteConfig.fullName}. Website by{" "}
+            <a
+              href="https://nexoracreative.space"
+              target="_blank"
+              rel="noopener"
+              className="font-medium underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark"
+            >
+              nexoracreative.space
+            </a>
           </p>
         </div>
 

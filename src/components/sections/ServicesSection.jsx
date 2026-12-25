@@ -6,9 +6,6 @@ import {
   Check,
   Code2,
   LayoutTemplate,
-  PenTool,
-  ShoppingBag,
-  Sparkles,
   UserCheck,
 } from "lucide-react";
 import { servicesList } from "@/data/services";
@@ -19,9 +16,6 @@ const iconMap = {
   Building2,
   UserCheck,
   LayoutTemplate,
-  ShoppingBag,
-  PenTool,
-  Sparkles,
   Code2,
 };
 
@@ -48,7 +42,7 @@ export default function ServicesSection() {
           description="Available for part-time freelance projects alongside college, covering both frontend interfaces and backend architecture."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {servicesList.map((service, index) => {
             const IconComponent = iconMap[service.icon] || Code2;
             return (
@@ -97,7 +91,7 @@ export default function ServicesSection() {
           })}
 
           {/* Freelance & Internship Enquiry Callout Card */}
-          <Reveal delay={0.28} className="md:col-span-2 lg:col-span-2">
+          <Reveal delay={0.28} className="md:col-span-2 lg:col-span-4">
             <div className="h-full rounded-3xl border border-accent/25 dark:border-accent-dark/25 bg-gradient-to-br from-accent/10 via-transparent to-transparent dark:from-accent-dark/15 p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent dark:text-accent-dark">

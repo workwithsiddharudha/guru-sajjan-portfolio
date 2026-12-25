@@ -11,11 +11,10 @@ export default function AboutSection() {
         <SectionHeading
           eyebrow="About"
           title={siteConfig.about.headline}
-          description="Undergraduate Computer Science student focused on clean engineering, thoughtful design, and continuous learning."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Portrait Placeholder + Education & Profiles */}
+          {/* Left Column: Portrait + Education & Profiles */}
           <Reveal className="lg:col-span-5 space-y-5">
             <div className="rounded-3xl glass-panel p-5 shadow-subtle dark:shadow-subtle-dark">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-center">
@@ -28,22 +27,9 @@ export default function AboutSection() {
                     sizes="(max-width: 1024px) 100vw, 420px"
                   />
                 ) : (
-                  <div className="text-center px-6">
-                    <div className="mx-auto h-20 w-20 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 flex items-center justify-center">
-                      <span className="text-2xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
-                        GS
-                      </span>
-                    </div>
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-lightMuted dark:text-ink-darkMuted">
-                      Profile Photo Placeholder
-                    </p>
-                    <p className="mt-1 text-xs text-ink-lightMuted dark:text-ink-darkMuted">
-                      Add your portrait in{" "}
-                      <code className="font-mono text-accent dark:text-accent-dark">
-                        public/images/
-                      </code>
-                    </p>
-                  </div>
+                  <span className="text-2xl font-semibold tracking-tight text-ink-light dark:text-ink-dark">
+                    GS
+                  </span>
                 )}
               </div>
 
@@ -73,7 +59,7 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Social Profile Links / Editable Placeholders */}
+            {/* Social Profile Links (empty URLs are not shown) */}
             <div className="rounded-2xl glass-panel p-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-ink-lightMuted dark:text-ink-darkMuted mb-3">
                 Profiles & Links
@@ -94,11 +80,11 @@ export default function AboutSection() {
                   </a>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-ink-lightMuted dark:text-ink-darkMuted">
-                    GitHub
-                  </span>
-                  {siteConfig.contact.githubUrl ? (
+                {siteConfig.contact.githubUrl ? (
+                  <div className="flex items-center justify-between">
+                    <span className="text-ink-lightMuted dark:text-ink-darkMuted">
+                      GitHub
+                    </span>
                     <a
                       href={siteConfig.contact.githubUrl}
                       target="_blank"
@@ -108,18 +94,14 @@ export default function AboutSection() {
                       <span>View Profile</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <span className="font-mono text-xs text-ink-lightMuted dark:text-ink-darkMuted border border-dashed border-zinc-300 dark:border-zinc-700 rounded-full px-2.5 py-0.5">
-                      Placeholder · Add URL
-                    </span>
-                  )}
-                </div>
+                  </div>
+                ) : null}
 
-                <div className="flex items-center justify-between">
-                  <span className="text-ink-lightMuted dark:text-ink-darkMuted">
-                    LinkedIn
-                  </span>
-                  {siteConfig.contact.linkedinUrl ? (
+                {siteConfig.contact.linkedinUrl ? (
+                  <div className="flex items-center justify-between">
+                    <span className="text-ink-lightMuted dark:text-ink-darkMuted">
+                      LinkedIn
+                    </span>
                     <a
                       href={siteConfig.contact.linkedinUrl}
                       target="_blank"
@@ -129,12 +111,8 @@ export default function AboutSection() {
                       <span>View Profile</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <span className="font-mono text-xs text-ink-lightMuted dark:text-ink-darkMuted border border-dashed border-zinc-300 dark:border-zinc-700 rounded-full px-2.5 py-0.5">
-                      Placeholder · Add URL
-                    </span>
-                  )}
-                </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </Reveal>

@@ -13,7 +13,7 @@ export const siteConfig = {
   fullName: "Guru Sajjan",
   role: "Web Developer and Freelancer",
   tagline:
-    "Building modern digital experiences through creative design and development.",
+    "I build fast websites for small businesses and startups.",
   domain: "gurusajjan.in",
   siteUrl: "https://gurusajjan.in",
 
@@ -41,7 +41,7 @@ export const siteConfig = {
     // --- Profile Photo ---
    profileImage: {
     hasPhoto: true,
-    photoPath: "/images/IMG_6208.JPG",
+    photoPath: "/images/profile.jpg",
     alt: "Portrait of Guru Sajjan",
   },
   // --- About Copy (editable paragraphs) ---
@@ -105,7 +105,7 @@ export const siteConfig = {
     isUploaded: false,
     filePath: "/resume/guru-sajjan-resume.pdf",
     fileName: "Guru-Sajjan-Resume.pdf",
-    lastUpdatedLabel: "Placeholder · Add your PDF to enable direct download",
+    lastUpdatedLabel: "",
   },
 
   // --- Theme & Interactive Features ---
@@ -118,12 +118,12 @@ export const siteConfig = {
     hero3D: true,
     // Custom subtle magnetic ring cursor on desktop pointers only (automatically off on touch)
     customCursor: true,
-    // Optional AI Portfolio Assistant (remains disabled/offline unless GEMINI_API_KEY is set on the server)
+    // Optional AI Portfolio Assistant. Set GEMINI_API_KEY on the server, then set enabled: true.
     aiAssistant: {
-      enabled: true,
+      enabled: false,
       assistantName: "Ask Guru's Portfolio",
       welcomeMessage:
-        "Hi! Once configured with a server-side API key, I can answer questions about Guru's skills, services, and education.",
+        "Hi! Ask me about Guru's skills, services, and education.",
     },
   },
 };

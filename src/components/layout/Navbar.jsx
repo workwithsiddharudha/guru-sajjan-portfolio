@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { sectionsConfig } from "@/config/sections";
-import { testimonialsList } from "@/data/testimonials";
+import { visibleSections } from "@/lib/content";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 export default function Navbar() {
@@ -12,13 +11,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const navItems = sectionsConfig.filter((section) => {
-    if (!section.enabled || !section.showInNav) return false;
-    if (section.id === "testimonials" && testimonialsList.length === 0) {
-      return false;
-    }
-    return true;
-  });
+  const navItems = visibleSections.filter((section) => section.showInNav);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);

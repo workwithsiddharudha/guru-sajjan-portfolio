@@ -15,6 +15,12 @@ export const sectionsConfig = [
     showInNav: false, // Clicking the brand logo scrolls to Home
   },
   {
+    id: "projects",
+    label: "Projects",
+    enabled: true,
+    showInNav: true,
+  },
+  {
     id: "about",
     label: "About",
     enabled: true,
@@ -23,12 +29,6 @@ export const sectionsConfig = [
   {
     id: "skills",
     label: "Skills",
-    enabled: true,
-    showInNav: true,
-  },
-  {
-    id: "projects",
-    label: "Projects",
     enabled: true,
     showInNav: true,
   },

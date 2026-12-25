@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rateLimit";
 import { siteConfig } from "@/config/site";
 import { skillsList } from "@/data/skills";
 import { servicesList } from "@/data/services";
 import { experienceEntries } from "@/data/experience";
 
 function buildPortfolioContext() {
-  const skillsText = skillsList.map((s) => `${s.name} (${s.level})`).join(", ");
+  const skillsText = skillsList.map((s) => s.name).join(", ");
   const servicesText = servicesList.map((s) => s.title).join(", ");
   const expText = experienceEntries
     .map((e) => `- ${e.title} (${e.organization}, ${e.status}): ${e.description}`)
@@ -23,7 +24,7 @@ Profile:
 - Email: ${siteConfig.contact.email}
 - Instagram: @${siteConfig.contact.instagramHandle}
 
-Skills (self-reported intermediate): ${skillsText}
+Skills: ${skillsText}
 
 Services offered: ${servicesText}
 
@@ -50,6 +51,13 @@ export async function POST(request) {
     );
   }
 
+  if (isRateLimited(request, "assistant", 10, 60 * 1000)) {
+    return NextResponse.json(
+      { reply: "Too many questions. Please wait a minute and try again." },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await request.json();
     const question = String(body?.question || "").trim();
@@ -61,7 +69,7 @@ export async function POST(request) {
       );
     }
 
-    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       model
     )}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -81,7 +89,7 @@ export async function POST(request) {
         ],
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 280,
+          maxOutputTokens: 800,
         },
       }),
     });
@@ -95,7 +103,11 @@ export async function POST(request) {
 
     const data = await res.json();
     const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+      data?.candidates?.[0]?.content?.parts
+        ?.filter((part) => !part.thought)
+        .map((part) => part.text || "")
+        .join("")
+        .trim() ||
       "I could not generate a response. Feel free to email workwithgurusajjan@gmail.com.";
 
     return NextResponse.json({ configured: true, reply });

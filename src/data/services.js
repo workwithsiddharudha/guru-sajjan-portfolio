@@ -44,42 +44,6 @@ export const servicesList = [
     icon: "LayoutTemplate",
   },
   {
-    id: "ecommerce-websites",
-    title: "E-Commerce Websites",
-    summary:
-      "Structured online storefronts with intuitive product browsing, cart flows, and clean checkout or order-enquiry experiences.",
-    deliverables: [
-      "Product catalog & filtering",
-      "Mobile shopping ergonomics",
-      "Scalable backend/database setup",
-    ],
-    icon: "ShoppingBag",
-  },
-  {
-    id: "ui-ux-design",
-    title: "UI/UX Design",
-    summary:
-      "Thoughtful interface systems, wireframes, and visual refinements that prioritize clarity, accessibility, and modern polish.",
-    deliverables: [
-      "Clean visual hierarchy",
-      "Dark & light theme systems",
-      "Developer-ready component specs",
-    ],
-    icon: "PenTool",
-  },
-  {
-    id: "ai-web-apps",
-    title: "AI-Powered Web Applications",
-    summary:
-      "Practical web tools enhanced with AI APIs—built with secure server-side architecture so API keys never leak to the browser.",
-    deliverables: [
-      "Secure backend API routes",
-      "Prompt & response UX design",
-      "Graceful error & fallback handling",
-    ],
-    icon: "Sparkles",
-  },
-  {
     id: "custom-web-development",
     title: "Custom Web Development",
     summary:

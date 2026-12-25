@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, FolderGit2, Github, Info } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { projectCategories, projectsList } from "@/data/projects";
+import { projectCategories } from "@/data/projects";
+import { publishedProjects } from "@/lib/content";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -13,11 +14,13 @@ export default function ProjectsSection() {
   const [repos, setRepos] = useState([]);
   const [githubState, setGithubState] = useState("idle");
 
-  const hasPlaceholders = projectsList.some((p) => p.isPlaceholder);
+  const categories = projectCategories.filter(
+    (c) => c.id === "all" || publishedProjects.some((p) => p.category === c.id)
+  );
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "all") return projectsList;
-    return projectsList.filter((project) => project.category === activeCategory);
+    if (activeCategory === "all") return publishedProjects;
+    return publishedProjects.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
 
   // Fetch GitHub repositories ONLY once `githubUsername` is configured
@@ -59,29 +62,12 @@ export default function ProjectsSection() {
         <SectionHeading
           eyebrow="Selected Work"
           title="Projects & prototypes."
-          description="Completed and ongoing personal, academic, hackathon, and team projects. Sample cards below are clearly marked placeholders until live case studies are added."
+          description="Personal, academic, hackathon, and team projects."
         />
-
-        {/* Honest Placeholder Notice */}
-        {hasPlaceholders ? (
-          <Reveal className="mb-8 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/80 dark:bg-zinc-900/40 px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-ink-lightMuted dark:text-ink-darkMuted">
-            <Info className="h-4 w-4 mt-0.5 shrink-0 text-accent dark:text-accent-dark" aria-hidden="true" />
-            <p>
-              <strong className="font-medium text-ink-light dark:text-ink-dark">
-                Placeholder Showcase:
-              </strong>{" "}
-              The cards labeled <span className="font-mono">[Sample]</span> are editable templates in{" "}
-              <code className="font-mono text-accent dark:text-accent-dark">
-                src/data/projects.js
-              </code>{" "}
-              ready to be replaced with Guru&apos;s real repositories and live deployments.
-            </p>
-          </Reveal>
-        ) : null}
 
         {/* Filter Pills */}
         <Reveal className="flex flex-wrap gap-2 mb-10">
-          {projectCategories.map((category) => {
+          {categories.map((category) => {
             const isActive = activeCategory === category.id;
             return (
               <button
@@ -116,30 +102,7 @@ export default function ProjectsSection() {
                       sizes="(max-width: 768px) 100vw, 560px"
                     />
                   ) : (
-                    <div className="h-full w-full p-5 flex flex-col justify-between bg-hairline-grid">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                        </div>
-                        <span className="rounded-full border border-zinc-300/80 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-950/80 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-lightMuted dark:text-ink-darkMuted">
-                          Screenshot Placeholder
-                        </span>
-                      </div>
-
-                      <div className="my-auto text-center">
-                        <FolderGit2
-                          className="mx-auto h-7 w-7 text-accent/70 dark:text-accent-dark/70"
-                          aria-hidden="true"
-                        />
-                        <p className="mt-2 font-mono text-xs text-ink-lightMuted dark:text-ink-darkMuted">
-                          Add image in public/images/projects/
-                        </p>
-                      </div>
-
-                      <div className="h-1.5 w-1/3 rounded-full bg-zinc-300/70 dark:bg-zinc-700/70 mx-auto" />
-                    </div>
+                    <div className="h-full w-full bg-hairline-grid" />
                   )}
                 </div>
 
@@ -147,11 +110,7 @@ export default function ProjectsSection() {
                 <div className="flex-1 p-6 flex flex-col">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full ${
-                        project.isPlaceholder
-                          ? "bg-accent-soft dark:bg-accent-darkSoft text-accent dark:text-accent-dark"
-                          : "bg-zinc-100 dark:bg-zinc-800 text-ink-lightMuted dark:text-ink-darkMuted"
-                      }`}
+                      className="font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-ink-lightMuted dark:text-ink-darkMuted"
                     >
                       {project.badge}
                     </span>
@@ -193,12 +152,7 @@ export default function ProjectsSection() {
                         <span>Source Code</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 text-ink-lightMuted dark:text-ink-darkMuted opacity-75">
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>GitHub Link Pending</span>
-                      </span>
-                    )}
+                    ) : null}
 
                     {project.liveUrl ? (
                       <a
@@ -210,11 +164,7 @@ export default function ProjectsSection() {
                         <span>Live Demo</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
-                    ) : (
-                      <span className="text-ink-lightMuted dark:text-ink-darkMuted opacity-75">
-                        Live Demo Pending
-                      </span>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </article>
@@ -222,7 +172,8 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        {/* GitHub Activity Integration (Graceful Empty State Until Username Added) */}
+        {/* GitHub Activity (only when a username is set) */}
+        {siteConfig.contact.githubUsername ? (
         <Reveal delay={0.12} className="mt-12">
           <div className="rounded-3xl glass-panel p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -235,9 +186,7 @@ export default function ProjectsSection() {
                     GitHub Activity
                   </h3>
                   <p className="text-xs text-ink-lightMuted dark:text-ink-darkMuted">
-                    {siteConfig.contact.githubUsername
-                      ? `Latest public repositories for @${siteConfig.contact.githubUsername}`
-                      : "Connect your GitHub username to display public repositories automatically"}
+                    Latest public repositories for @{siteConfig.contact.githubUsername}
                   </p>
                 </div>
               </div>
@@ -255,15 +204,7 @@ export default function ProjectsSection() {
               ) : null}
             </div>
 
-            {!siteConfig.contact.githubUsername ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-5 text-sm text-ink-lightMuted dark:text-ink-darkMuted">
-                GitHub integration is standing by. Once you add your{" "}
-                <code className="font-mono text-accent dark:text-accent-dark">
-                  githubUsername
-                </code>{" "}
-                in <code className="font-mono">src/config/site.js</code>, this card will automatically show your recent public repositories.
-              </div>
-            ) : githubState === "loading" ? (
+            {githubState === "loading" ? (
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[1, 2, 3].map((item) => (
                   <div
@@ -303,6 +244,7 @@ export default function ProjectsSection() {
             )}
           </div>
         </Reveal>
+        ) : null}
       </div>
     </section>
   );

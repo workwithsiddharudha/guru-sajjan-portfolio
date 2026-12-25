@@ -12,7 +12,7 @@ export default function ExperienceSection() {
         <SectionHeading
           eyebrow="Background & Activities"
           title="Experience, learning & leadership."
-          description="An honest overview of my academic journey, hackathons, technical workshops, volunteering, leadership roles, and certifications currently in progress."
+          description="Education, hackathons, workshops, leadership, and ongoing certifications."
         />
 
         <div className="relative pl-6 sm:pl-8 border-l border-zinc-200 dark:border-zinc-800 space-y-8">
